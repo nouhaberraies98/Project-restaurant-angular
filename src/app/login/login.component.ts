@@ -20,26 +20,23 @@ export class LoginComponent {
 
         // Vérification du rôle
         if (response.user.role === 'ADMIN') {
-          //alert('Bienvenue, Administrateur!');
+          // alert('Bienvenue, Administrateur!');
           this.router.navigate(['/interfaceadmin']); // Redirige vers l'interface admin
-        }
-        if (response.user.role === 'GERANT') {
-          //alert('Bienvenue, Administrateur!')
-          this.router.navigate(['/interfacegerent']); // Redirige vers l'interface admin
-        }
-        if (response.user.role === 'LIVREUR') {
-
-          this.router.navigate(['/interfacelivreur']); // Redirige vers l'interface admin
-        }
-        else {
-          //alert('echoue');
-          this.router.navigate(['/login']); // Redirige vers l'interface utilisateur
+        } else if (response.user.role === 'GERANT') {
+          // alert('Bienvenue, Gérenteur!');
+          this.router.navigate(['/interfacegerent']); // Redirige vers l'interface gérant
+        } else if (response.user.role === 'LIVREUR') {
+          alert('Bienvenue, livreur!');
+          this.router.navigate(['/interfacelivreur']); // Redirige vers l'interface livreur
+        } else {
+          // Si aucun rôle ne correspond
+          alert('Rôle inconnu');
+          this.router.navigate(['/login']); // Redirige vers l'écran de connexion
         }
       },
       (error) => {
         console.error('Erreur API:', error);
         alert('Nom d’utilisateur ou mot de passe incorrect.');
-
       }
     );
   }
